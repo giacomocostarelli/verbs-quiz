@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passato Remoto Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #f1f5f9;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .counter {
+            font-size: 14px;
+            color: #60a5fa;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .card {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .question-container {
+            text-align: center;
+        }
+
+        .verbo {
+            font-size: 36px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin-bottom: 15px;
+        }
+
+        .pronome {
+            font-size: 20px;
+            color: #e2e8f0;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #f1f5f9;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        input[type="text"]:disabled {
+            background: #334155;
+            cursor: not-allowed;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .button-group.single {
+            grid-template-columns: 1fr;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #334155;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-secondary {
+            background: #475569;
+            color: white;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #334155;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:disabled {
+            background: #1e293b;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .feedback {
+            min-height: 40px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback.success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .feedback.error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .feedback.info {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .feedback.hidden {
+            visibility: hidden;
+        }
+
+        .end-screen {
+            text-align: center;
+        }
+
+        .end-screen .verbo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 24px;
+            color: #10b981;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .score-details {
+            font-size: 16px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            text-align: center;
+            color: #60a5fa;
+            font-size: 18px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            .verbo {
+                font-size: 28px;
+            }
+
+            .pronome {
+                font-size: 16px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            button {
+                font-size: 13px;
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇮🇹 Passato Remoto Quiz</h1>
+            <div class="counter" id="counter">Domanda 1 / 15</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="question-container" id="questionContainer">
+                <div class="loading">Caricamento quiz...</div>
+            </div>
+
+            <div id="quizContent" class="hidden">
+                <div class="verbo" id="verbo"></div>
+                <div class="pronome" id="pronome"></div>
+
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="answerInput" 
+                        placeholder="Scrivi la risposta..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="feedback hidden" id="feedback"></div>
+
+                <div class="button-group" id="buttonGroup">
+                    <button class="btn-primary" id="submitBtn">Invia</button>
+                    <button class="btn-secondary" id="skipBtn">Non lo so</button>
+                </div>
+
+                <button class="btn-success hidden" id="continueBtn">Continua →</button>
+            </div>
+
+            <div id="endScreen" class="end-screen hidden">
+                <div class="verbo">Complimenti! 🎉</div>
+                <div class="score" id="scoreText"></div>
+                <div class="score-details" id="scoreDetails"></div>
+                <button class="btn-primary" id="restartBtn" style="width: 100%;">Ricomincia</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        let score = 0;
+        let questions = [];
+        let currentQuestion = null;
+        let waitingForClick = false;
+
+        const questionContainer = document.getElementById('questionContainer');
+        const quizContent = document.getElementById('quizContent');
+        const endScreen = document.getElementById('endScreen');
+        const verboElement = document.getElementById('verbo');
+        const pronomeElement = document.getElementById('pronome');
+        const answerInput = document.getElementById('answerInput');
+        const feedback = document.getElementById('feedback');
+        const submitBtn = document.getElementById('submitBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const counter = document.getElementById('counter');
+        const progressFill = document.getElementById('progressFill');
+        const buttonGroup = document.getElementById('buttonGroup');
+
+        // Inizializza il quiz
+        async function startQuiz() {
+            try {
+                const response = await fetch('/api/quiz', { method: 'POST' });
+                questions = await response.json();
+                currentIndex = 0;
+                score = 0;
+                waitingForClick = false;
+                
+                quizContent.classList.remove('hidden');
+                endScreen.classList.add('hidden');
+                questionContainer.innerHTML = '';
+                
+                showQuestion();
+            } catch (error) {
+                console.error('Errore:', error);
+                questionContainer.innerHTML = '<p style="color: #ef4444;">Errore nel caricamento del quiz</p>';
+            }
+        }
+
+        function showQuestion() {
+            if (currentIndex >= questions.length) {
+                endQuiz();
+                return;
+            }
+
+            currentQuestion = questions[currentIndex];
+            verboElement.textContent = currentQuestion.verbo;
+            pronomeElement.textContent = currentQuestion.pronome;
+            counter.textContent = `Domanda ${currentIndex + 1} / 15`;
+            progressFill.style.width = `${(currentIndex / 15) * 100}%`;
+
+            answerInput.value = '';
+            answerInput.disabled = false;
+            answerInput.focus();
+            
+            feedback.textContent = '';
+            feedback.classList.add('hidden');
+            
+            submitBtn.disabled = false;
+            skipBtn.disabled = false;
+            buttonGroup.classList.remove('hidden');
+            continueBtn.classList.add('hidden');
+            
+            waitingForClick = false;
+        }
+
+        async function checkAnswer() {
+            if (waitingForClick) return;
+
+            const userAnswer = answerInput.value.trim();
+            if (!userAnswer) {
+                feedback.textContent = '⚠️ Inserisci una risposta';
+                feedback.className = 'feedback info';
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/check', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        answer: userAnswer,
+                        correct: currentQuestion.risposta
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.correct) {
+                    score++;
+                    feedback.textContent = '✓ Corretto!';
+                    feedback.className = 'feedback success';
+                } else {
+                    feedback.textContent = `✗ Sbagliato → ${result.correct_answer}`;
+                    feedback.className = 'feedback error';
+                }
+
+                feedback.classList.remove('hidden');
+                answerInput.disabled = true;
+                submitBtn.disabled = true;
+                skipBtn.disabled = true;
+                buttonGroup.classList.add('hidden');
+                continueBtn.classList.remove('hidden');
+                waitingForClick = true;
+            } catch (error) {
+                console.error('Errore:', error);
+            }
+        }
+
+        function skip() {
+            if (waitingForClick) return;
+
+            feedback.textContent = `Risposta: ${currentQuestion.risposta}`;
+            feedback.className = 'feedback info';
+            feedback.classList.remove('hidden');
+            
+            answerInput.disabled = true;
+            submitBtn.disabled = true;
+            skipBtn.disabled = true;
+            buttonGroup.classList.add('hidden');
+            continueBtn.classList.remove('hidden');
+            waitingForClick = true;
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            showQuestion();
+        }
+
+        function endQuiz() {
+            quizContent.classList.add('hidden');
+            endScreen.classList.remove('hidden');
+            
+            const voto = ((score / 15) * 10).toFixed(1);
+            document.getElementById('scoreText').textContent = `Voto: ${voto} / 10`;
+            document.getElementById('scoreDetails').textContent = 
+                `Hai risposto correttamente ${score} su 15 domande`;
+            
+            progressFill.style.width = '100%';
+        }
+
+        // Event listeners
+        submitBtn.addEventListener('click', checkAnswer);
+        skipBtn.addEventListener('click', skip);
+        continueBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', startQuiz);
+        answerInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !waitingForClick) {
+                checkAnswer();
+            }
+        });
+
+        // Avvia il quiz al caricamento
+        startQuiz();
+    </script>
+</body>
+</html>
