@@ -59,7 +59,7 @@ class QuizApp:
         # Progress bar
         self.progress_var = tk.DoubleVar()
         self.progress = ttk.Progressbar(
-            self.root, variable=self.progress_var, maximum=15, 
+            self.root, variable=self.progress_var, maximum=30, 
             length=400, mode='determinate'
         )
         self.progress.pack(pady=(0, 8), padx=20, fill="x")
@@ -129,7 +129,7 @@ class QuizApp:
         self.btn_restart.pack_forget()
 
     def start_quiz(self):
-        self.questions = random.sample(self.data, 15)
+        self.questions = random.sample(self.data, 30)
         self.index = 0
         self.score = 0
         self.btn_restart.pack_forget()
@@ -145,7 +145,7 @@ class QuizApp:
 
         self.label_verbo.config(text=verbo)
         self.label_pronome.config(text=pronome)
-        self.label_counter.config(text=f"Domanda {self.index + 1} / 15")
+        self.label_counter.config(text=f"Domanda {self.index + 1} / 30")
         self.progress_var.set(self.index)
         
         self.entry.delete(0, tk.END)
@@ -197,12 +197,12 @@ class QuizApp:
         self.next_question()
 
     def end_quiz(self):
-        voto = round((self.score / 15) * 10, 1)
+        voto = round((self.score / 30) * 10, 1)
         self.label_counter.config(text="Quiz Completato!")
-        self.progress_var.set(15)
+        self.progress_var.set(30)
         self.label_verbo.config(text="Fine!")
         self.label_pronome.config(text=f"Voto: {voto} / 10")
-        self.feedback.config(text=f"Hai risposto correttamente {self.score} / 15 domande", fg=SUCCESS)
+        self.feedback.config(text=f"Hai risposto correttamente {self.score} / 30 domande", fg=SUCCESS)
         self.entry.pack_forget()
         self.buttons_frame.pack_forget()
         self.btn_continue.pack_forget()

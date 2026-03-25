@@ -32,8 +32,8 @@ def index():
 
 @app.route('/api/quiz', methods=['POST'])
 def get_quiz():
-    """Ritorna 15 domande casuali"""
-    questions = random.sample(quiz_data, 15)
+    """Ritorna 30 domande casuali"""
+    questions = random.sample(quiz_data, 30)
     return jsonify(questions)
 
 @app.route('/api/check', methods=['POST'])

@@ -276,7 +276,7 @@
     <div class="container">
         <div class="header">
             <h1>🇮🇹 Passato Remoto Quiz</h1>
-            <div class="counter" id="counter">Domanda 1 / 15</div>
+            <div class="counter" id="counter">Domanda 1 / 30</div>
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
@@ -370,8 +370,8 @@
             currentQuestion = questions[currentIndex];
             verboElement.textContent = currentQuestion.verbo;
             pronomeElement.textContent = currentQuestion.pronome;
-            counter.textContent = `Domanda ${currentIndex + 1} / 15`;
-            progressFill.style.width = `${(currentIndex / 15) * 100}%`;
+            counter.textContent = `Domanda ${currentIndex + 1} / 30`;
+            progressFill.style.width = `${(currentIndex / 30) * 100}%`;
 
             answerInput.value = '';
             answerInput.disabled = false;
@@ -456,10 +456,10 @@
             quizContent.classList.add('hidden');
             endScreen.classList.remove('hidden');
             
-            const voto = ((score / 15) * 10).toFixed(1);
+            const voto = ((score / 30) * 10).toFixed(1);
             document.getElementById('scoreText').textContent = `Voto: ${voto} / 10`;
             document.getElementById('scoreDetails').textContent = 
-                `Hai risposto correttamente ${score} su 15 domande`;
+                `Hai risposto correttamente ${score} su 30 domande`;
             
             progressFill.style.width = '100%';
         }
