@@ -1,0 +1,5 @@
+# Build
+docker build -t verbs-quiz .
+
+# Run
+docker run -d -p 5000:5000 verbs-quiz
